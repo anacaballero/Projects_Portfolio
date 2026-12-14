@@ -20,7 +20,7 @@ Neural network for time-series demand prediction, applied to a public bike renta
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anacaballero/Projects_Portfolio/blob/master/loan_repayment_classification.ipynb)
 
-Notebook: [`loan_repayment_classification.ipynb`](loan_repayment_classification.ipynb)
+Notebook: [`loan_repayment_classification.ipynb`](loan_repayment_classification.ipynb) · [view it with the interactive charts](https://nbviewer.org/github/anacaballero/Projects_Portfolio/blob/master/loan_repayment_classification.ipynb) (GitHub's preview does not show Plotly charts)
 
 **Question:** Can the information available when a loan is issued predict whether it will be paid off or go to collection?
 
