@@ -20,7 +20,7 @@ Neural network for time-series demand prediction, applied to a public bike renta
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anacaballero/Projects_Portfolio/blob/master/loan_repayment_classification.ipynb)
 
-Notebook: [`loan_repayment_classification.ipynb`](loan_repayment_classification.ipynb). Dataset and task from the final project of IBM's *Machine Learning with Python* course (Coursera).
+Notebook: [`loan_repayment_classification.ipynb`](loan_repayment_classification.ipynb).
 
 **Question:** Can the fields recorded when a loan is issued tell apart loans that were paid off (`PAIDOFF`) from loans that went to collection (`COLLECTION`)?
 
@@ -48,7 +48,7 @@ On the 70 test loans, the selected model caught 16 of the 17 loans that went to 
 
 **Conclusion:** the day of the week on which a loan was issued carries most of the signal. With it, the selected model clearly beats the baseline on held-out loans. However, every loan in the file was issued within a single week (seven dates, 8 to 14 September 2016), so "weekend" here means "issued on 10 or 11 September". The relationship may reflect that particular batch rather than a durable lending pattern, and it would need confirming on loans from other weeks before anyone relied on it.
 
-**Limitations:** the test set has only 70 loans (17 in collection), so test metrics are noisy. The random split puts loans from the same dates in both training and test. The costs of a wrong approval and a wrong rejection are unknown, so no decision threshold is set. Gender and education are used only as in the course exercise; any real lending use would need a fairness and governance review.
+**Limitations:** the test set has only 70 loans (17 in collection), so test metrics are noisy. The random split puts loans from the same dates in both training and test. The costs of a wrong approval and a wrong rejection are unknown, so no decision threshold is set. Gender and education are kept as they appear in the dataset; any real lending use would need a fairness and governance review.
 
 **Stack:** `Python` `pandas` `NumPy` `scikit-learn` `Plotly` `matplotlib` `Google Colab`
 
