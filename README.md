@@ -18,7 +18,7 @@ Neural network for time-series demand prediction, applied to a public bike renta
 
 ## Loan Repayment Classification
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anacaballero/Projects_Portfolio/blob/main/loan_repayment_classification.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anacaballero/Projects_Portfolio/blob/master/loan_repayment_classification.ipynb)
 
 Notebook: [`loan_repayment_classification.ipynb`](loan_repayment_classification.ipynb). Dataset and task from the final project of IBM's *Machine Learning with Python* course (Coursera).
 
