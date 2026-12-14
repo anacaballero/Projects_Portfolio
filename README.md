@@ -24,13 +24,13 @@ Notebook: [`loan_repayment_classification.ipynb`](loan_repayment_classification.
 
 **Question:** Can the fields recorded when a loan is issued tell apart loans that were paid off (`PAIDOFF`) from loans that went to collection (`COLLECTION`)?
 
-**Data:** 346 historical loans: 260 paid off and 86 in collection (75% / 25%). Predictors: principal, term, applicant age, education, gender, the scheduled number of days between the effective date and the due date, and `weekend` (the loan was issued on a Friday, Saturday or Sunday). Identifier columns and raw dates are left out.
+**Data:** 346 historical loans: 260 paid off and 86 in collection (75% / 25%). Predictors: principal, term, applicant age, education, gender, the scheduled number of days between the effective date and the due date, and `is_weekend` (the loan was issued on a Saturday or Sunday). Identifier columns and raw dates are left out.
 
 **Method**
 
 - Stratified 80/20 split: 276 loans for training and model selection, 70 loans held out for the final test.
 - All preprocessing (imputation, scaling, one-hot encoding) sits inside scikit-learn pipelines, so every cross-validation fold fits it on its own training rows only. No information leaks from validation or test data.
-- Feature engineering: `weekend` comes from the effective date, which is known when the loan is issued. In the file, 2% of loans issued Monday to Thursday went to collection (3 of 141), against 40% of those issued Friday to Sunday (83 of 205).
+- Feature engineering: `is_weekend` comes from the effective date, which is known when the loan is issued. In the training rows, 94% of weekday loans were paid off against 60% of weekend loans. A controlled ablation (same model, same folds, only `is_weekend` added) raised cross-validated ROC AUC from 0.52 to 0.72 for logistic regression and from 0.49 to 0.71 for a shallow decision tree, with the test set still closed.
 - A majority-class baseline as the minimum reference any model has to beat.
 - Eleven classifiers compared on the same stratified 5-fold cross-validation: logistic regression, k-nearest neighbours, decision tree, random forest, extra trees, gradient boosting, AdaBoost, Gaussian naive Bayes, LDA, RBF SVM and a small MLP.
 - `GridSearchCV` tuning for six of them: logistic regression, KNN, decision tree, random forest, gradient boosting and RBF SVM.
@@ -42,11 +42,11 @@ Notebook: [`loan_repayment_classification.ipynb`](loan_repayment_classification.
 | Model | CV macro-F1 (mean ± SD) | Test macro-F1 | Test ROC AUC |
 |---|---:|---:|---:|
 | Majority baseline | 0.429 ± 0.002 | 0.431 | 0.500 |
-| Tuned logistic regression (C = 0.01, balanced class weights), selected by CV | 0.622 ± 0.076 | 0.656 | 0.796 |
+| Tuned logistic regression (C = 0.01, balanced class weights), selected by CV | 0.621 ± 0.082 | 0.643 | 0.794 |
 
-On the 70 test loans, the selected model caught 16 of the 17 loans that went to collection, at the cost of flagging 22 of the 53 paid-off loans as risky. Run without the `weekend` feature, the same notebook selected a tuned KNN that did no better than chance on the test set (ROC AUC 0.38).
+On the 70 test loans, the selected model caught 16 of the 17 loans that went to collection, at the cost of flagging 23 of the 53 paid-off loans as risky.
 
-**Conclusion:** the day of the week on which a loan was issued carries most of the signal. With it, the selected model clearly beats the baseline on held-out loans. However, every loan in the file was issued within a single week (seven dates, 8 to 14 September 2016), so "weekend" here means "issued between 9 and 11 September". The relationship may reflect that particular batch rather than a durable lending pattern, and it would need confirming on loans from other weeks before anyone relied on it.
+**Conclusion:** the day of the week on which a loan was issued carries most of the signal. With it, the selected model clearly beats the baseline on held-out loans. However, every loan in the file was issued within a single week (seven dates, 8 to 14 September 2016), so "weekend" here means "issued on 10 or 11 September". The relationship may reflect that particular batch rather than a durable lending pattern, and it would need confirming on loans from other weeks before anyone relied on it.
 
 **Limitations:** the test set has only 70 loans (17 in collection), so test metrics are noisy. The random split puts loans from the same dates in both training and test. The costs of a wrong approval and a wrong rejection are unknown, so no decision threshold is set. Gender and education are used only as in the course exercise; any real lending use would need a fairness and governance review.
 
