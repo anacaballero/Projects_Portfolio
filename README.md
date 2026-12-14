@@ -16,18 +16,23 @@ Neural network for time-series demand prediction, applied to a public bike renta
 
 ---
 
-## Loan Default Prediction
+## Loan Repayment Classification
 
-Comparative evaluation of four classification algorithms on historical loan application data, predicting default risk across borrower profiles.
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anacaballero/Projects_Portfolio/blob/master/loan_repayment_classification.ipynb)
 
-| Model | Metric |
-|---|---|
-| k-Nearest Neighbors | Jaccard + F1 |
-| Decision Tree | Jaccard + F1 |
-| Support Vector Machine | Jaccard + F1 |
-| Logistic Regression | Jaccard + F1 + Log Loss |
+Notebook: [`loan_repayment_classification.ipynb`](loan_repayment_classification.ipynb)
 
-**Stack:** `Python` `scikit-learn` `pandas` `NumPy`
+**Question:** Can the information available when a loan is issued predict whether it will be paid off or go to collection?
+
+**Data:** 346 loans (260 paid off, 86 in collection). Features: principal, term, age, education, gender, scheduled loan length and `is_weekend` (issued on a Saturday or Sunday).
+
+**Approach:** stratified 80/20 split; preprocessing inside scikit-learn pipelines to avoid leakage; a majority-class baseline; eleven classifiers compared with stratified 5-fold cross-validation and six of them tuned with `GridSearchCV`; the model is chosen by cross-validated macro-F1 before the test set is opened. A controlled ablation shows that `is_weekend` raises cross-validated ROC AUC from 0.52 to 0.72.
+
+**Result:** tuned logistic regression reaches a test macro-F1 of 0.643 and ROC AUC of 0.794 (baseline: 0.431 and 0.500). It catches 16 of the 17 loans that went to collection, while flagging 23 of the 53 paid-off loans.
+
+**Caveat:** all loans were issued in a single week of September 2016, so the weekend effect may be specific to that batch and would need checking on other weeks.
+
+**Stack:** `Python` `pandas` `NumPy` `scikit-learn` `Plotly` `matplotlib` `Google Colab`
 
 ---
 
